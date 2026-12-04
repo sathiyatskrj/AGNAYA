@@ -203,53 +203,207 @@ def render_city_simulation_view(
         .hud-stat-val.ok {{ color: #10B981; text-shadow: 0 0 10px rgba(16,185,129,0.4); }}
         .hud-stat-val.cyan {{ color: #38BDF8; text-shadow: 0 0 10px rgba(56,189,248,0.4); }}
 
-        /* Floating Video Playback Transport Controls */
-        .hud-transport {{
+        /* Horizontal Floating Camera Dock (Top Center) */
+        .hud-cam-dock {{
           position: absolute;
-          bottom: 22px;
+          top: 66px;
           left: 50%;
           transform: translateX(-50%);
           display: flex;
           align-items: center;
-          gap: 16px;
+          gap: 6px;
+          background: rgba(15, 23, 42, 0.88);
+          backdrop-filter: blur(16px);
+          border: 1px solid rgba(255, 255, 255, 0.15);
+          border-radius: 30px;
+          padding: 5px 12px;
+          z-index: 100;
+          box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+          max-width: 96vw;
+          overflow-x: auto;
+          scrollbar-width: none;
+        }}
+        .hud-cam-dock::-webkit-scrollbar {{ display: none; }}
+        .cam-dock-btn {{
+          background: rgba(30, 41, 59, 0.75);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          color: #E2E8F0;
+          padding: 5px 12px;
+          border-radius: 18px;
+          font-size: 11px;
+          font-weight: 600;
+          cursor: pointer;
+          white-space: nowrap;
+          transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }}
+        .cam-dock-btn:hover {{
+          background: #3B82F6;
+          color: #FFFFFF;
+          border-color: #60A5FA;
+          transform: translateY(-1px);
+        }}
+        .cam-dock-btn.active {{
+          background: #0284C7;
+          color: #FFFFFF;
+          border-color: #38BDF8;
+          box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+        }}
+
+        /* OpenCityModel Inspector Card (Interactive Click) */
+        .inspector-card {{
+          position: absolute;
+          top: 112px;
+          left: 18px;
+          width: 300px;
+          background: rgba(15, 23, 42, 0.94);
+          backdrop-filter: blur(20px);
+          border: 1px solid rgba(56, 189, 248, 0.45);
+          border-radius: 12px;
+          padding: 12px 14px;
+          font-size: 11px;
+          z-index: 105;
+          display: none;
+          box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+        }}
+        .inspector-header {{
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+          padding-bottom: 6px;
+          margin-bottom: 8px;
+        }}
+        .inspector-title {{
+          color: #38BDF8;
+          font-weight: 800;
+          font-size: 12.5px;
+          letter-spacing: -0.01em;
+        }}
+        .inspector-close-btn {{
+          background: rgba(255, 255, 255, 0.1);
+          border: none;
+          color: #94A3B8;
+          width: 22px;
+          height: 22px;
+          border-radius: 50%;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 11px;
+          transition: all 0.2s;
+        }}
+        .inspector-close-btn:hover {{
+          background: #EF4444;
+          color: #FFFFFF;
+        }}
+        .inspector-row {{
+          display: flex;
+          justify-content: space-between;
+          margin-bottom: 4px;
+        }}
+        .inspector-label {{ color: #94A3B8; font-weight: 500; }}
+        .inspector-val {{ font-family: monospace; font-weight: 700; color: #F8FAFC; }}
+
+        /* Unified Bottom Controller & Incident Pill */
+        .hud-bottom-bar {{
+          position: absolute;
+          bottom: 18px;
+          left: 18px;
+          right: 18px;
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-end;
+          z-index: 100;
+          pointer-events: none;
+        }}
+        .hud-bottom-bar > * {{
+          pointer-events: auto;
+        }}
+        .hud-ticker-compact {{
+          background: rgba(15, 23, 42, 0.92);
+          backdrop-filter: blur(14px);
+          border: 1px solid rgba(239, 68, 68, 0.5);
+          border-radius: 20px;
+          padding: 8px 16px;
+          max-width: 440px;
+          font-size: 11px;
+          line-height: 1.4;
+          color: #E2E8F0;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }}
+        .ticker-dot {{
+          width: 8px;
+          height: 8px;
+          min-width: 8px;
+          border-radius: 50%;
+          background: #EF4444;
+          box-shadow: 0 0 10px #EF4444;
+          animation: pulse-red 1.2s infinite;
+        }}
+        .ticker-headline {{
+          color: #EF4444;
+          font-weight: 800;
+          white-space: nowrap;
+          letter-spacing: 0.03em;
+        }}
+        .ticker-body {{
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          color: #CBD5E1;
+        }}
+
+        /* Floating Video Playback Transport Controls */
+        .hud-transport {{
+          display: flex;
+          align-items: center;
+          gap: 12px;
           background: rgba(15, 23, 42, 0.92);
           backdrop-filter: blur(16px);
           border: 1px solid rgba(255, 255, 255, 0.16);
           border-radius: 36px;
-          padding: 8px 26px;
-          z-index: 100;
-          box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+          padding: 6px 20px;
+          box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
         }}
         .transport-btn {{
           background: #1E293B;
           border: 1px solid rgba(255, 255, 255, 0.14);
           color: #F8FAFC;
-          width: 40px;
-          height: 40px;
+          width: 36px;
+          height: 36px;
           border-radius: 50%;
           display: flex;
           align-items: center;
           justify-content: center;
           cursor: pointer;
           transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-          font-size: 15px;
+          font-size: 14px;
         }}
         .transport-btn:hover {{
           background: #3B82F6;
           border-color: #60A5FA;
           transform: scale(1.08);
-          box-shadow: 0 0 16px rgba(59, 130, 246, 0.6);
+          box-shadow: 0 0 14px rgba(59, 130, 246, 0.6);
         }}
         .transport-btn.active {{
           background: #EF4444;
           border-color: #F87171;
-          box-shadow: 0 0 16px rgba(239, 68, 68, 0.6);
+          box-shadow: 0 0 14px rgba(239, 68, 68, 0.6);
+        }}
+        .transport-btn.legend-toggle-btn.active {{
+          background: #0284C7;
+          border-color: #38BDF8;
+          box-shadow: 0 0 14px rgba(56, 189, 248, 0.6);
         }}
         .scrubber-container {{
           display: flex;
           flex-direction: column;
-          gap: 4px;
-          width: 290px;
+          gap: 3px;
+          width: 260px;
         }}
         .scrubber-track {{
           position: relative;
@@ -270,129 +424,45 @@ def render_city_simulation_view(
         .scrubber-labels {{
           display: flex;
           justify-content: space-between;
-          font-size: 10px;
+          font-size: 9.5px;
           color: #94A3B8;
           font-family: monospace;
           font-weight: 600;
         }}
 
-        /* Live Event Log Ticker */
-        .hud-ticker {{
+        /* Collapsible Legend Drawer */
+        .hud-legend-drawer {{
           position: absolute;
-          bottom: 24px;
-          left: 18px;
-          max-width: 380px;
-          background: rgba(15, 23, 42, 0.94);
-          backdrop-filter: blur(12px);
-          border: 1px solid rgba(239, 68, 68, 0.45);
-          border-radius: 8px;
-          padding: 10px 14px;
-          font-size: 11px;
-          line-height: 1.45;
-          z-index: 100;
-          color: #E2E8F0;
-          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-        }}
-        .ticker-header {{
-          color: #EF4444;
-          font-weight: 800;
-          font-size: 10.5px;
-          text-transform: uppercase;
-          margin-bottom: 4px;
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          letter-spacing: 0.04em;
-        }}
-        .ticker-dot {{
-          width: 7px;
-          height: 7px;
-          border-radius: 50%;
-          background: #EF4444;
-          box-shadow: 0 0 8px #EF4444;
-          animation: pulse-red 1.2s infinite;
-        }}
-
-        /* Camera Mode Buttons */
-        .hud-cam-pills {{
-          position: absolute;
-          top: 76px;
+          bottom: 74px;
           right: 18px;
+          background: rgba(15, 23, 42, 0.94);
+          backdrop-filter: blur(16px);
+          border: 1px solid rgba(255, 255, 255, 0.15);
+          border-radius: 12px;
+          padding: 12px 16px;
+          font-size: 10.5px;
+          font-weight: 600;
+          z-index: 102;
+          display: none;
+          box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+          width: 320px;
+        }}
+        .legend-header {{
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          color: #38BDF8;
+          font-weight: 800;
+          font-size: 11px;
+          letter-spacing: 0.05em;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+          padding-bottom: 6px;
+          margin-bottom: 8px;
+        }}
+        .legend-grid {{
           display: flex;
           flex-direction: column;
           gap: 6px;
-          z-index: 100;
-        }}
-        .cam-pill {{
-          background: rgba(15, 23, 42, 0.88);
-          backdrop-filter: blur(8px);
-          border: 1px solid rgba(255, 255, 255, 0.12);
-          color: #E2E8F0;
-          padding: 6px 14px;
-          border-radius: 6px;
-          font-size: 11px;
-          font-weight: 600;
-          cursor: pointer;
-          transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-          text-align: right;
-        }}
-        .cam-pill:hover, .cam-pill.active {{
-          background: #3B82F6;
-          color: #FFFFFF;
-          border-color: #93C5FD;
-          transform: translateX(-4px);
-          box-shadow: 0 4px 14px rgba(59, 130, 246, 0.5);
-        }}
-
-        /* OpenCityModel Inspector Card (Interactive Click) */
-        .inspector-card {{
-          position: absolute;
-          top: 76px;
-          left: 18px;
-          width: 300px;
-          background: rgba(15, 23, 42, 0.95);
-          backdrop-filter: blur(16px);
-          border: 1px solid rgba(56, 189, 248, 0.45);
-          border-radius: 10px;
-          padding: 14px;
-          font-size: 11px;
-          z-index: 100;
-          display: none;
-          box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
-        }}
-        .inspector-title {{
-          color: #38BDF8;
-          font-weight: 800;
-          font-size: 12.5px;
-          margin-bottom: 8px;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-          padding-bottom: 6px;
-        }}
-        .inspector-row {{
-          display: flex;
-          justify-content: space-between;
-          margin-bottom: 4px;
-        }}
-        .inspector-label {{ color: #94A3B8; font-weight: 500; }}
-        .inspector-val {{ font-family: monospace; font-weight: 700; color: #F8FAFC; }}
-
-        /* Legend */
-        .hud-legend {{
-          position: absolute;
-          bottom: 24px;
-          right: 18px;
-          background: rgba(15, 23, 42, 0.9);
-          backdrop-filter: blur(10px);
-          border: 1px solid rgba(255, 255, 255, 0.12);
-          border-radius: 8px;
-          padding: 10px 14px;
-          font-size: 10.5px;
-          font-weight: 600;
-          z-index: 100;
-          display: flex;
-          flex-direction: column;
-          gap: 5px;
-          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
         }}
         .legend-item {{
           display: flex;
@@ -402,6 +472,7 @@ def render_city_simulation_view(
         .legend-color {{
           width: 12px;
           height: 12px;
+          min-width: 12px;
           border-radius: 3px;
         }}
       </style>
@@ -448,22 +519,25 @@ def render_city_simulation_view(
         </div>
       </div>
 
-      <!-- Landmark Camera Selection -->
-      <div class="hud-cam-pills">
-        <div class="cam-pill" onclick="switchCam('s03')">⚡ S03 Amanaka 132 kV Substation</div>
-        <div class="cam-pill" onclick="switchCam('ghadi')">🕰️ Ghadi Chowk (Clock Tower)</div>
-        <div class="cam-pill" onclick="switchCam('cycle')">🚴 Cycles4Change Smart Track</div>
-        <div class="cam-pill" onclick="switchCam('telibandha')">🌊 Telibandha Marine Drive</div>
-        <div class="cam-pill" onclick="switchCam('kharun')">💧 Kharun 180 MLD Water Plant</div>
-        <div class="cam-pill" onclick="switchCam('slum')">🏚️ Tikrapara Slum (Tin Heat Trap)</div>
-        <div class="cam-pill" onclick="switchCam('hospital')">🏥 Ambedkar Memorial Hospital (Mekahara)</div>
-        <div class="cam-pill" onclick="switchCam('drone')">🚁 Full Raipur Drone Flyover</div>
-        <div class="cam-pill" onclick="switchCam('top')">📐 OpenCityModel Top-Down Blueprint</div>
+      <!-- Sleek Horizontal Camera Dock -->
+      <div class="hud-cam-dock">
+        <div class="cam-dock-btn" onclick="switchCam('s03')" id="cam-s03">⚡ Amanaka S03</div>
+        <div class="cam-dock-btn" onclick="switchCam('ghadi')" id="cam-ghadi">🕰️ Ghadi Chowk</div>
+        <div class="cam-dock-btn" onclick="switchCam('cycle')" id="cam-cycle">🚴 Cycles4Change</div>
+        <div class="cam-dock-btn" onclick="switchCam('telibandha')" id="cam-telibandha">🌊 Marine Drive</div>
+        <div class="cam-dock-btn" onclick="switchCam('kharun')" id="cam-kharun">💧 Kharun Plant</div>
+        <div class="cam-dock-btn" onclick="switchCam('slum')" id="cam-slum">🏚️ Tikrapara</div>
+        <div class="cam-dock-btn" onclick="switchCam('hospital')" id="cam-hospital">🏥 Mekahara Hospital</div>
+        <div class="cam-dock-btn" onclick="switchCam('drone')" id="cam-drone">🚁 Drone Orbit</div>
+        <div class="cam-dock-btn" onclick="switchCam('top')" id="cam-top">📐 Blueprint</div>
       </div>
 
       <!-- OpenCityModel Asset Inspector Card -->
       <div class="inspector-card" id="inspector-card">
-        <div class="inspector-title" id="insp-title">OpenCityModel Asset</div>
+        <div class="inspector-header">
+          <div class="inspector-title" id="insp-title">OpenCityModel Asset</div>
+          <button class="inspector-close-btn" onclick="closeInspector()">✕</button>
+        </div>
         <div class="inspector-row"><span class="inspector-label">Type:</span><span class="inspector-val" id="insp-type">Building (LOD1)</span></div>
         <div class="inspector-row"><span class="inspector-label">Class:</span><span class="inspector-val" id="insp-class">Infrastructure</span></div>
         <div class="inspector-row"><span class="inspector-label">Roof Material:</span><span class="inspector-val" id="insp-roof">Corrugated Tin</span></div>
@@ -472,45 +546,51 @@ def render_city_simulation_view(
         <div class="inspector-row"><span class="inspector-label">Civic Provenance:</span><span class="inspector-val" id="insp-prov" style="color:#10B981;font-size:10px;">Raipur Smart City (RSCL)</span></div>
       </div>
 
-      <!-- Playback Transport Controller -->
-      <div class="hud-transport">
-        <button class="transport-btn" id="btn-play-pause" onclick="togglePlayPause()">⏸</button>
-        <button class="transport-btn" onclick="resetSim()">↺</button>
-        <div class="scrubber-container">
-          <div class="scrubber-track" onclick="seekTimeline(event)">
-            <div class="scrubber-fill" id="scrubber-fill"></div>
-          </div>
-          <div class="scrubber-labels">
-            <span>00:00 (38°C)</span>
-            <span id="label-curr-time">Hour {initial_hour:.1f}:00</span>
-            <span>96:00 (Recovery)</span>
-          </div>
-        </div>
-        <button class="transport-btn" id="btn-speed" onclick="cycleSpeed()" style="font-size:12px;font-weight:800;">1x</button>
-      </div>
-
-      <!-- Live Event Ticker -->
-      <div class="hud-ticker">
-        <div class="ticker-header">
+      <!-- Unified Bottom HUD Controller -->
+      <div class="hud-bottom-bar">
+        <!-- Compact Live Incident Ticker -->
+        <div class="hud-ticker-compact" id="hud-ticker-compact">
           <span class="ticker-dot"></span>
-          <span id="ticker-time">14:32 IST // CASCADING INFRASTRUCTURE CRISIS</span>
+          <span class="ticker-headline" id="ticker-time">14:32 IST // CRISIS:</span>
+          <span class="ticker-body" id="ticker-text">S03 Amanaka Transformer winding 134.8°C. Differential trip triggered!</span>
         </div>
-        <div id="ticker-text">
-          S03 Amanaka 132/33 kV Substation transformer winding reached 134.8°C (Arrhenius aging rate 18.2x). Flashover electrical arc triggered differential relay trip! Kharun River WP02 lost feeder power. Tikrapara slum water pressure collapsed.
+
+        <!-- Video Playback Transport Controls -->
+        <div class="hud-transport">
+          <button class="transport-btn" id="btn-play-pause" onclick="togglePlayPause()" title="Play/Pause">⏸</button>
+          <button class="transport-btn" onclick="resetSim()" title="Reset to Start">↺</button>
+          <div class="scrubber-container">
+            <div class="scrubber-track" onclick="seekTimeline(event)">
+              <div class="scrubber-fill" id="scrubber-fill"></div>
+            </div>
+            <div class="scrubber-labels">
+              <span>00:00 (38°C)</span>
+              <span id="label-curr-time">Hour {initial_hour:.1f}:00</span>
+              <span>96:00 (Recovery)</span>
+            </div>
+          </div>
+          <button class="transport-btn" id="btn-speed" onclick="cycleSpeed()" title="Cycle Playback Speed" style="font-size:11px;font-weight:800;">1x</button>
+          <button class="transport-btn legend-toggle-btn" id="btn-legend-toggle" onclick="toggleLegend()" title="Toggle Map Legend">🗺️</button>
         </div>
       </div>
 
-      <!-- Legend -->
-      <div class="hud-legend">
-        <div class="legend-item"><div class="legend-color" style="background:#10B981;"></div><span>Cycles4Change Green Bike Track (RSCL)</span></div>
-        <div class="legend-item"><div class="legend-color" style="background:#F59E0B;"></div><span>Ghadi Chowk Clock Tower & Heritage Plaza</span></div>
-        <div class="legend-item"><div class="legend-color" style="background:#06B6D4;"></div><span>Kharun River 180 MLD Intake & Mains</span></div>
-        <div class="legend-item"><div class="legend-color" style="background:#0284C7;"></div><span>Telibandha Talab & Lake Fountain (Marine Drive)</span></div>
-        <div class="legend-item"><div class="legend-color" style="background:#38BDF8;"></div><span>CSPTCL 220/132 kV Transmission Grid</span></div>
-        <div class="legend-item"><div class="legend-color" style="background:#EF4444;"></div><span>S03 Arc Fault & Tripped Substation</span></div>
-        <div class="legend-item"><div class="legend-color" style="background:#E2E8F0;"></div><span>Urban Pucca & High-Rise Districts</span></div>
-        <div class="legend-item"><div class="legend-color" style="background:#B45309;"></div><span>Tikrapara Slum Dwellings (Tin Roof Trap)</span></div>
-        <div class="legend-item"><div class="legend-color" style="background:#22C55E;"></div><span>Parks, Tree Canopies & Urban Forestry</span></div>
+      <!-- Collapsible Legend Drawer -->
+      <div class="hud-legend-drawer" id="hud-legend-drawer">
+        <div class="legend-header">
+          <span>RAIPUR 3D TWIN LEGEND</span>
+          <button class="inspector-close-btn" onclick="toggleLegend()">✕</button>
+        </div>
+        <div class="legend-grid">
+          <div class="legend-item"><div class="legend-color" style="background:#10B981;"></div><span>Cycles4Change Green Bike Track (RSCL)</span></div>
+          <div class="legend-item"><div class="legend-color" style="background:#F59E0B;"></div><span>Ghadi Chowk Clock Tower & Heritage Plaza</span></div>
+          <div class="legend-item"><div class="legend-color" style="background:#06B6D4;"></div><span>Kharun River 180 MLD Intake & Mains</span></div>
+          <div class="legend-item"><div class="legend-color" style="background:#0284C7;"></div><span>Telibandha Talab & Lake Fountain (Marine Drive)</span></div>
+          <div class="legend-item"><div class="legend-color" style="background:#38BDF8;"></div><span>CSPTCL 220/132 kV Transmission Grid</span></div>
+          <div class="legend-item"><div class="legend-color" style="background:#EF4444;"></div><span>S03 Arc Fault & Tripped Substation</span></div>
+          <div class="legend-item"><div class="legend-color" style="background:#E2E8F0;"></div><span>Urban Pucca & High-Rise Districts</span></div>
+          <div class="legend-item"><div class="legend-color" style="background:#B45309;"></div><span>Tikrapara Slum Dwellings (Tin Roof Trap)</span></div>
+          <div class="legend-item"><div class="legend-color" style="background:#22C55E;"></div><span>Parks, Tree Canopies & Urban Forestry</span></div>
+        </div>
       </div>
 
       <!-- Ingest OpenCityModel CityJSON & Run Three.js Engine -->
@@ -546,7 +626,7 @@ def render_city_simulation_view(
 
         const renderer = new THREE.WebGLRenderer({{ antialias: true, alpha: false, powerPreference: 'high-performance' }});
         renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -578,10 +658,11 @@ def render_city_simulation_view(
         const sunLight = new THREE.DirectionalLight(0xfffbeb, 2.3);
         sunLight.position.set(180, 260, 140);
         sunLight.castShadow = true;
-        sunLight.shadow.mapSize.width = 2048;
-        sunLight.shadow.mapSize.height = 2048;
+        sunLight.shadow.mapSize.width = 1024;
+        sunLight.shadow.mapSize.height = 1024;
+        sunLight.shadow.bias = -0.0005;
         sunLight.shadow.camera.near = 10;
-        sunLight.shadow.camera.far = 800;
+        sunLight.shadow.camera.far = 700;
         sunLight.shadow.camera.left = -320;
         sunLight.shadow.camera.right = 320;
         sunLight.shadow.camera.top = 320;
@@ -1369,19 +1450,25 @@ def render_city_simulation_view(
           return scale;
         }}
 
-        function loadSmartCityFBX(key, onLoad) {{
+        function queueSmartCityFBX(key, delayMs, onLoad) {{
           if (!fbxLoader || !SMARTCITY_ASSETS || !SMARTCITY_ASSETS[key]) return;
-          try {{
-            const buf = parseBase64FBX(SMARTCITY_ASSETS[key]);
-            const obj = fbxLoader.parse(buf, '');
-            if (onLoad) onLoad(obj);
-          }} catch (e) {{
-            console.warn("Could not parse FBX asset: " + key, e);
-          }}
+          setTimeout(() => {{
+            try {{
+              const buf = parseBase64FBX(SMARTCITY_ASSETS[key]);
+              if (!buf) return;
+              const obj = fbxLoader.parse(buf, '');
+              if (onLoad && obj) onLoad(obj);
+            }} catch (e) {{
+              console.warn("Could not parse FBX asset: " + key, e);
+            }}
+          }}, delayMs);
+        }}
+        function loadSmartCityFBX(key, onLoad) {{
+          queueSmartCityFBX(key, 0, onLoad);
         }}
 
         // 1. Authentic Ghadi Chowk (Raipur Historic Clock Tower Landmark)
-        loadSmartCityFBX('ghadi_chowk', (model) => {{
+        queueSmartCityFBX('ghadi_chowk', 30, (model) => {{
           normalizeAndScaleFBX(model, 32.0);
           model.position.set(0, 0, 0);
           model.traverse(c => {{
@@ -1398,7 +1485,7 @@ def render_city_simulation_view(
           scene.add(model);
         }});
 
-        loadSmartCityFBX('pro_clocktower', (tower) => {{
+        queueSmartCityFBX('pro_clocktower', 100, (tower) => {{
           normalizeAndScaleFBX(tower, 28.0);
           tower.position.set(22, 0, -18);
           tower.traverse(c => {{
@@ -1411,7 +1498,7 @@ def render_city_simulation_view(
         }});
 
         // 2. Authentic "Mor Raipur" (मोर रायपुर) 3D Civic Monument at Telibandha
-        loadSmartCityFBX('mor_raipur', (mor) => {{
+        queueSmartCityFBX('mor_raipur', 180, (mor) => {{
           normalizeAndScaleFBX(mor, 6.0, 14.0);
           mor.position.set(145, 0.25, 40);
           mor.rotation.y = -Math.PI / 4;
@@ -1429,7 +1516,7 @@ def render_city_simulation_view(
         }});
 
         // 3. Authentic Telibandha Marine Drive Lakefront Promenade
-        loadSmartCityFBX('marine_drive', (md) => {{
+        queueSmartCityFBX('marine_drive', 260, (md) => {{
           normalizeAndScaleFBX(md, null, 65.0);
           md.position.set(165, 0.16, 72);
           md.rotation.y = Math.PI / 2;
@@ -1446,7 +1533,7 @@ def render_city_simulation_view(
         }});
 
         // 4. Cycles4Change Protected Corridor Divider Railings
-        loadSmartCityFBX('divider_railing', (railing) => {{
+        queueSmartCityFBX('divider_railing', 340, (railing) => {{
           normalizeAndScaleFBX(railing, 1.2);
           railing.traverse(c => {{
             if (c.isMesh) {{
@@ -1462,7 +1549,7 @@ def render_city_simulation_view(
         }});
 
         // 5. Smart Traffic Light Poles at Key Junctions
-        loadSmartCityFBX('traffic_light', (tlight) => {{
+        queueSmartCityFBX('traffic_light', 420, (tlight) => {{
           normalizeAndScaleFBX(tlight, 6.5);
           tlight.traverse(c => {{
             if (c.isMesh) {{
@@ -1484,7 +1571,7 @@ def render_city_simulation_view(
         }});
 
         // 6. Animated Walking Citizens (Skeletal Mixers) on Marine Drive
-        loadSmartCityFBX('walking_citizen', (citizen) => {{
+        queueSmartCityFBX('walking_citizen', 500, (citizen) => {{
           normalizeAndScaleFBX(citizen, 1.8);
           citizen.position.set(160, 0.2, 50);
           citizen.traverse(c => {{
@@ -1517,7 +1604,7 @@ def render_city_simulation_view(
         }});
 
         // 7. Animated Cyclist Rider (Skeletal Mixer) on Cycles4Change Track
-        loadSmartCityFBX('cycling_rider', (cyclist) => {{
+        queueSmartCityFBX('cycling_rider', 580, (cyclist) => {{
           normalizeAndScaleFBX(cyclist, 1.7);
           cyclist.position.set(-60, 0.22, 5);
           cyclist.rotation.y = Math.PI / 2;
@@ -1537,7 +1624,7 @@ def render_city_simulation_view(
         }});
 
         // 8. Sitting Citizen at Telibandha Promenade Bench
-        loadSmartCityFBX('sitting_citizen', (sitter) => {{
+        queueSmartCityFBX('sitting_citizen', 660, (sitter) => {{
           normalizeAndScaleFBX(sitter, 1.2);
           sitter.position.set(152, 0.2, 48);
           sitter.rotation.y = -Math.PI / 3;
@@ -1551,7 +1638,7 @@ def render_city_simulation_view(
         }});
 
         // 9. Authentic Raipur Apartment Blocks
-        loadSmartCityFBX('apartment', (apt) => {{
+        queueSmartCityFBX('apartment', 740, (apt) => {{
           normalizeAndScaleFBX(apt, 24.0);
           apt.position.set(-40, 0.1, -50);
           apt.traverse(c => {{
@@ -1568,7 +1655,7 @@ def render_city_simulation_view(
         }});
 
         // 10. Authentic Civilian City Car (Toyota Prius) in Traffic
-        loadSmartCityFBX('prius', (car) => {{
+        queueSmartCityFBX('prius', 840, (car) => {{
           normalizeAndScaleFBX(car, null, null, 4.6);
           car.position.set(-80, 0.25, 0);
           car.traverse(c => {{
@@ -1693,7 +1780,7 @@ def render_city_simulation_view(
             }});
             const lineMesh = new THREE.Line(lineGeo, lineMat);
             scene.add(lineMesh);
-            catenaryLines.push({{ mesh: lineMesh, p1, p2, midX, midZ }});
+            catenaryLines.push({{ mesh: lineMesh, p1, p2, midX, midZ, lastSag: -999 }});
           }}
         }});
 
@@ -1821,7 +1908,10 @@ def render_city_simulation_view(
         let targetCamPos = new THREE.Vector3(-65, 55, 195);
 
         function switchCam(mode) {{
-          document.querySelectorAll('.cam-pill').forEach(p => p.classList.remove('active'));
+          document.querySelectorAll('.cam-dock-btn').forEach(p => p.classList.remove('active'));
+          const btn = document.getElementById('cam-' + mode);
+          if (btn) btn.classList.add('active');
+
           if (mode === 's03') {{
             targetCamPos.set(-75, 42, 115);
             currentCamTarget.set(s03Pos.x, s03Pos.y + 4, s03Pos.z);
@@ -1852,6 +1942,22 @@ def render_city_simulation_view(
           }}
         }}
         window.switchCam = switchCam;
+
+        function closeInspector() {{
+          const card = document.getElementById('inspector-card');
+          if (card) card.style.display = 'none';
+        }}
+        window.closeInspector = closeInspector;
+
+        function toggleLegend() {{
+          const drawer = document.getElementById('hud-legend-drawer');
+          if (!drawer) return;
+          const isVis = drawer.style.display === 'block';
+          drawer.style.display = isVis ? 'none' : 'block';
+          const btn = document.getElementById('btn-legend-toggle');
+          if (btn) btn.classList.toggle('active', !isVis);
+        }}
+        window.toggleLegend = toggleLegend;
 
         // Apply initial camera selection from Streamlit dropdown
         const initialCam = "{cam_view}";
@@ -1930,13 +2036,23 @@ def render_city_simulation_view(
         }});
 
         // ═════════════════════════════════════════════════════════════════════
-        // MAIN SIMULATION LOOP (60 FPS)
+        // MAIN SIMULATION LOOP (60 FPS OPTIMIZED)
         // ═════════════════════════════════════════════════════════════════════
         let clock = new THREE.Clock();
+        const elScrubberFill = document.getElementById('scrubber-fill');
+        const elLabelCurrTime = document.getElementById('label-curr-time');
+        const elValTemp = document.getElementById('val-temp');
+        const elValLoad = document.getElementById('val-load');
+        const elValHotspot = document.getElementById('val-hotspot');
+        const elHudBadge = document.getElementById('hud-badge');
+        const elValWater = document.getElementById('val-water');
+        const elTickerText = document.getElementById('ticker-text');
+        let frameCount = 0;
 
         function animate() {{
           requestAnimationFrame(animate);
           const delta = clock.getDelta();
+          frameCount++;
 
           if (isPlaying) {{
             simTimeHours += (delta * 1.5 * simSpeed);
@@ -1948,8 +2064,7 @@ def render_city_simulation_view(
           controls.update();
 
           const tProgress = simTimeHours / maxTimeHours;
-          document.getElementById('scrubber-fill').style.width = (tProgress * 100) + '%';
-          document.getElementById('label-curr-time').innerText = 'Hour ' + simTimeHours.toFixed(1) + ':00';
+          if (elScrubberFill) elScrubberFill.style.width = (tProgress * 100) + '%';
 
           const isCrisis = simTimeHours >= 36.0 && simTimeHours <= 68.0;
           const isPostRecovery = simTimeHours > 68.0;
@@ -1965,9 +2080,13 @@ def render_city_simulation_view(
           let currentLoad = 310.0 + (currentTemp - 38.0) * 16.5;
           let tHotspot = 85.0 + (currentTemp - 38.0) * 5.2;
 
-          document.getElementById('val-temp').innerText = currentTemp.toFixed(1) + '°C';
-          document.getElementById('val-load').innerText = currentLoad.toFixed(0) + ' MW';
-          document.getElementById('val-hotspot').innerText = tHotspot.toFixed(1) + '°C';
+          // Throttle telemetry text DOM reflows to ~10 Hz (every 6 frames)
+          if (frameCount % 6 === 0) {{
+            if (elLabelCurrTime) elLabelCurrTime.innerText = 'Hour ' + simTimeHours.toFixed(1) + ':00';
+            if (elValTemp) elValTemp.innerText = currentTemp.toFixed(1) + '°C';
+            if (elValLoad) elValLoad.innerText = currentLoad.toFixed(0) + ' MW';
+            if (elValHotspot) elValHotspot.innerText = tHotspot.toFixed(1) + '°C';
+          }}
 
           // Animate Lake Fountain Spray Particles
           const sprayPositions = sprayParticles.geometry.attributes.position.array;
@@ -2012,15 +2131,25 @@ def render_city_simulation_view(
             r.material.color.setRGB(0.88 + tinFactor * 0.12, 0.90 - tinFactor * 0.70, 0.94 - tinFactor * 0.85);
           }});
 
-          // IEEE 738 Conductor Catenary Sag
+          // IEEE 738 Conductor Catenary Sag (In-place buffer update, threshold-gated)
           const sag = (currentTemp - 38.0) * 0.35;
           catenaryLines.forEach(cl => {{
-            const curve = new THREE.QuadraticBezierCurve3(
-              new THREE.Vector3(cl.p1.x, 30, cl.p1.z),
-              new THREE.Vector3(cl.midX, 22 - sag, cl.midZ),
-              new THREE.Vector3(cl.p2.x, 30, cl.p2.z)
-            );
-            cl.mesh.geometry.setFromPoints(curve.getPoints(24));
+            if (Math.abs(sag - cl.lastSag) > 0.04) {{
+              const curve = new THREE.QuadraticBezierCurve3(
+                new THREE.Vector3(cl.p1.x, 30, cl.p1.z),
+                new THREE.Vector3(cl.midX, 22 - sag, cl.midZ),
+                new THREE.Vector3(cl.p2.x, 30, cl.p2.z)
+              );
+              const pts = curve.getPoints(24);
+              const pos = cl.mesh.geometry.attributes.position.array;
+              for (let i = 0; i < pts.length; i++) {{
+                pos[i * 3] = pts[i].x;
+                pos[i * 3 + 1] = pts[i].y;
+                pos[i * 3 + 2] = pts[i].z;
+              }}
+              cl.mesh.geometry.attributes.position.needsUpdate = true;
+              cl.lastSag = sag;
+            }}
           }});
 
           // S03 Arc Flash Short Circuit Sparks
@@ -2051,18 +2180,26 @@ def render_city_simulation_view(
             }}
 
             pipeMat.color.setHex(0xef4444);
-            document.getElementById('hud-badge').innerText = 'STAGE 4 // S03 ARC FLASH TRIP';
-            document.getElementById('hud-badge').style.background = '#EF4444';
-            document.getElementById('val-water').innerText = '90 / 180 MLD (WP02 TRIP)';
-            document.getElementById('ticker-text').innerText = 'S03 Amanaka Transformer T-03 tripped on overtemperature flashover! Kharun WP02 lost feeder power. Tikrapara slum water pressure zero.';
+            if (frameCount % 6 === 0) {{
+              if (elHudBadge) {{
+                elHudBadge.innerText = 'STAGE 4 // S03 ARC FLASH TRIP';
+                elHudBadge.style.background = '#EF4444';
+              }}
+              if (elValWater) elValWater.innerText = '90 / 180 MLD (WP02 TRIP)';
+              if (elTickerText) elTickerText.innerText = 'S03 Amanaka Transformer T-03 tripped on overtemperature flashover! Kharun WP02 lost feeder power. Tikrapara slum water pressure zero.';
+            }}
           }} else if (isPostRecovery) {{
             arcStrobe.intensity = 0;
             sparkParticles.visible = false;
             pipeMat.color.setHex(0x10b981);
-            document.getElementById('hud-badge').innerText = 'STAGE 6 // MUNICIPAL RECOVERY';
-            document.getElementById('hud-badge').style.background = '#10B981';
-            document.getElementById('val-water').innerText = '165 MLD (DG RESTORED)';
-            document.getElementById('ticker-text').innerText = 'Mobile DG operational at Kharun WP02. 20 potable water tankers actively relieving Tikrapara & Gudhiyari wards. System resilience Q(t) rebounding.';
+            if (frameCount % 6 === 0) {{
+              if (elHudBadge) {{
+                elHudBadge.innerText = 'STAGE 6 // MUNICIPAL RECOVERY';
+                elHudBadge.style.background = '#10B981';
+              }}
+              if (elValWater) elValWater.innerText = '165 MLD (DG RESTORED)';
+              if (elTickerText) elTickerText.innerText = 'Mobile DG operational at Kharun WP02. 20 potable water tankers actively relieving Tikrapara & Gudhiyari wards. System resilience Q(t) rebounding.';
+            }}
           }} else {{
             arcStrobe.intensity = 0;
             sparkParticles.visible = false;
@@ -2072,10 +2209,14 @@ def render_city_simulation_view(
                 if (w && w.material) w.material.opacity = 0.35;
               }});
             }}
-            document.getElementById('hud-badge').innerText = 'STAGE 2 // NORMAL OPERATIONS';
-            document.getElementById('hud-badge').style.background = '#3B82F6';
-            document.getElementById('val-water').innerText = '180 MLD (NOMINAL)';
-            document.getElementById('ticker-text').innerText = 'Grid demand rising along saturating ODE curve. Winding hot-spots monitored across all 6 substations. ACSR Zebra conductors within statutory clearance.';
+            if (frameCount % 6 === 0) {{
+              if (elHudBadge) {{
+                elHudBadge.innerText = 'STAGE 2 // NORMAL OPERATIONS';
+                elHudBadge.style.background = '#3B82F6';
+              }}
+              if (elValWater) elValWater.innerText = '180 MLD (NOMINAL)';
+              if (elTickerText) elTickerText.innerText = 'Grid demand rising along saturating ODE curve. Winding hot-spots monitored across all 6 substations. ACSR Zebra conductors within statutory clearance.';
+            }}
           }}
 
           // Animate Living City Traffic (Tankers, Autos, Ambulances)
